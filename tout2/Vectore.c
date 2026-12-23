@@ -45,28 +45,37 @@ int main(){
 
   Vector AllocateVector(int nbr){
     Vector V;
-
+   if (nbr == 0)
+    return EmptyVector();
+   
     V.n = nbr;
     V.T = malloc(nbr * sizeof(int));
+    if (V.T == NULL){
+      printf("dose not work");
+     return EmptyVector();
+    }
     return V;
   }
 
 
-  void FillVector(Vector *v)
+  void FillVector(Vector *V)
 {
-    for (int i = 0; i < v->n; i++) {
+    if (V->T == NULL || V->n == 0)
+     printf("dose not work");
+    
+    for (int i = 0; i < V->n; i++) {
         printf("T[%d] = ", i);
-        scanf("%d", &v->T[i]);
+        scanf("%d", &V->T[i]);
     }
 }
 
-void DisplayVector(Vector v){
-    if (v.n == 0) {
+void DisplayVector(Vector V){
+    if (V->T == NULL||V->n == 0) {
         printf("Empty vector\n");
         return;
     }
     printf("[ ");
-    for (int i = 0; i < v.n; i++)
+    for (int i = 0; i < v->n; i++)
         printf("%d ", v.T[i]);
     printf("]\n");
 }
